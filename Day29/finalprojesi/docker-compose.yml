@@ -1,0 +1,20 @@
+# Day 27-28 için açtığın egitim-mysql container çalışıyorsa önce durdur (docker stop egitim-mysql),
+# ikisi de 3306 portunu kullanıyor.
+# MySQL'i bilgisayara kurmadan Docker ile çalıştırmak için (isteğe bağlı).
+# 1) .env.example dosyasını .env olarak kopyala ve şifreyi yaz
+# 2) docker compose up -d
+# 3) Uygulamayı aynı DB_PASSWORD ortam değişkeniyle başlat
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: finalproje-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: finalprojedb     # CREATE DATABASE finalprojedb; komutunu kendisi çalıştırıyor
+    ports:
+      - "3306:3306"
+    volumes:
+      - finalproje-mysql-data:/var/lib/mysql  # container silinse bile veri kalıyor
+
+volumes:
+  finalproje-mysql-data:

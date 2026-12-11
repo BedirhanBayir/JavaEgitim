@@ -33,3 +33,4 @@ Program: [burakkozturk/backend-internship-program-java-springboot](https://githu
 | [Day26](Day26) | Global Exception Handling (@ControllerAdvice) |
 | [Day27](Day27) | H2'den MySQL'e Geçiş |
 | [Day28](Day28) | Entity İlişkileri: @OneToMany & @ManyToOne |
+| [Day29](Day29) | Final Projesi: Ürün & Kategori Yönetim API |
