@@ -103,9 +103,6 @@ FROM products p JOIN categories c ON c.id = p.category_id;
 ```
 Kalem ve Defter'in `category_id`'si 2 (Kırtasiye), diğerlerinin 1 (Elektronik) olmalı. Var olmayan bir kategoriye bağlamayı denersem foreign key buna izin vermiyor: `INSERT INTO products (name, price, category_id) VALUES ('Test', 1, 99);` → `Cannot add or update a child row: a foreign key constraint fails`.
 
-<!-- TODO: Workbench ekran görüntüsünü Day28 klasörüne mysql-category-id.png adıyla koy -->
-![MySQL Workbench – category_id](mysql-category-id.png)
-
 ## Notlar
 - **Lazy / Eager:** `@OneToMany` varsayılan olarak **LAZY**: `categoryRepository.findById(1)` sadece `categories` tablosunu okuyor, ürünler `getProducts()` ilk çağrıldığında ayrı bir SELECT ile geliyor. `@ManyToOne` ise varsayılan olarak **EAGER**: ürün okunurken kategorisi de geliyor.
 - **N+1 problemi:** `GET /api/categories` önce 1 sorguyla bütün kategorileri, sonra JSON'a yazarken **her kategori için** ayrı bir ürün sorgusunu çalıştırıyor: N kategori için 1 + N sorgu. `show-sql=true` ile konsolda görülüyor. Çözümleri: `@Query("select c from Category c left join fetch c.products")` ya da `@EntityGraph(attributePaths = "products")` ile tek sorguda çekmek.
