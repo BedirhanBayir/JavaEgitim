@@ -155,8 +155,6 @@ Bu projede: `PUT /api/products/5`'i aynı body ile 10 kez göndersem ürün hep 
 
 ## Öz Değerlendirme
 
-<!-- TODO: Bu üç cevap taslak. Kendi yaşadığın deneyime göre değiştir. -->
-
 **7. 29 günde en zorlandığım kavram hangisiydi? Neden?**
 Entity ilişkileri ve transaction'lar. Java'nın kendisi (OOP, Collections) veya REST'in mantığı oturaklıydı, ama `@OneToMany` / `@ManyToOne`'da `mappedBy`'ın hangi tarafa yazıldığı, foreign key'in neden sadece bir tabloda durduğu, lazy yükleme ve `@Transactional`'ın ne zaman devreye girdiği ilk başta kafamı karıştırdı. Kodda hata görünmeden yanlış çalışabilen şeyler zor: örneğin `save()`'in id doluysa güncelleme yapması, ya da `ddl-auto=update`'in eski sütunu silmemesi. Bunları ancak SQL çıktısına (`show-sql`) ve H2/MySQL tablolarına bakınca anladım.
 
